@@ -1,21 +1,13 @@
 // COS1Consoleapp.cpp : This file contains the 'main' function. Program execution begins and ends there.
 //
-
-#include <iostream>
-#include <string>
+#include "InventoryApp.h"
 
 int main()
 {
-	std::string groceryName;
-	std::cout << "Enter a grocery item: ";
-	std::getline(std::cin, groceryName);
-	int quantity = 0;
-	std::cout << "Enter quantity: ";
-	std::cin >> quantity;
-	std::cout << "You entered: " << groceryName << " | Quantity: " << quantity << std::endl;
-}
-
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
+    InventoryApp app;
+    app.run();
+    return 0;
+}// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
 // Debug program: F5 or Debug > Start Debugging menu
 
 // Tips for Getting Started: 
