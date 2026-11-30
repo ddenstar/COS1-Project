@@ -47,40 +47,42 @@ Version control, also known as revision control, records changes to a file or se
 
 **1. There are three types of version control.**
 
-[ Name & describe the three types of version control here.]
+- **Local version control** keeps the history on one computer so you can return to an earlier version of a file.
+- **Centralized version control** keeps the shared history on one server. Developers send their changes to that server.
+- **Distributed version control** gives each developer a copy of the project history. Git works this way. You just used it when you committed on your computer and then pushed that commit to GitHub.
 
 **2. Using Terminal, there are also essential Git commands to know.**
 
 List the correct Git commands to do the actions listed below in Terminal. Replace CMD with the correct command and keep or enhance the brief description.
 
-- [ CMD ]: Clone a repository
-- [ CMD ]: Set-up a global user name
-- [ CMD ]: Set-up a global email address (to match my GitHub account email)
-- [ CMD ]: Shows the current state of your directory and staging area
-- [ CMD ]: Add modified files to the next commit
-- [ CMD ]: Make a commit with a new message
-- [ CMD ]: Show my commit history
-- [ CMD ]: Show Git's help screen
+- `git clone https://github.com/ddenstar/COS1-Project.git` — Clone my project repository.
+- `git config --global user.name "Dennis Osagiede"` — Set the name Git records on my commits.
+- `git config --global user.email "ddenstar@gmail.com"` — Set the email Git records on my commits.
+- `git status` — Show my current branch, which files have changed, and which changes are staged for the next commit.
+- `git add docs/DOsagiede-VersionControl.md` — From the project folder, stage my Markdown file for the next commit.
+- `git commit -m "Document terminal commands and folder drop test"` — Save my staged changes in a commit with a message describing what I changed.
+- `git log` — Show the commit history for my current branch, starting with the most recent commit.
+- `git --help` — Show Git’s help screen with common commands and a short description of each.
 
 **3. Connecting to GitHub using Terminal.**
 HTTPS is the the correct way to connect to GitHub in this course. Describe how you connect to GitHub from Terminal using this protocol. What steps do you take?
 
-[ Describe the steps to connect Terminal to a GitHub repo here ]
+To connect through HTTPS, I open my repository on GitHub, click **Code**, select **HTTPS**, and copy the URL. In Git Bash, I go to the folder where I want to keep the project and run `git clone` followed by that URL. Then I run `cd COS1-Project` to enter the repository and `git remote -v` to check that `origin` points to the HTTPS address I copied.
 
 **4. Using .gitignore and Why it's Important**  
 Most repositories contain a .gitignore file.
 
 - What is the purpose of this file?
   <br>
-  [Fill in answer here]
+    A `.gitignore` file tells Git which untracked files and folders to ignore. In my C++ project, I can use it to keep build files out of my commits.
 
 - What is the "**.DS_Store**" file and why would you want to ignore it?
   <br>
-  [Fill in answer here]
+	macOS creates `.DS_Store` to remember how a folder looks in Finder, such as where its icons are placed. I would ignore it because those settings are personal to my computer and don’t affect how my C++ project runs.
 
 - What other file or folder would you want to add to a .gitignore file and why?
   <br>
-  [Fill in answer here]
+    I would add `.vs/` to my `.gitignore` because Visual Studio uses that folder for local settings and cached files. Visual Studio can recreate it when someone opens my project.
 
 <br>
 
