@@ -90,19 +90,19 @@ Most repositories contain a .gitignore file.
 
 Replace the example references below with your own links and recommended resources. It is acceptable to provide multiple links for a single topic and to use material provided to you in this class. You are encouraged to link to your own independent research as well.
 
-[ Research Summary: What resource(s) did you find most helpful this past week and why? ]
+[The diagrams in _Pro Git_ helped me understand where Git keeps my project history. When I committed my assignment in Visual Studio, the commit was on my computer. Pushing it sent that commit to GitHub.
 
 **Terminal Commands**  
-[Site Address](https://www.someaddress.com/full/url/)
+[GNU Coreutils Manual — Listing files with ls](https://www.gnu.org/software/coreutils/manual/html_node/ls-invocation.html)
 
 **Three Types of Version Control**  
-[Site Address](https://www.someaddress.com/full/url/)
+[Pro Git — About Version Control](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control)
 
 **Git Commands**  
-[Site Address](https://www.someaddress.com/full/url/)
+[Git Command Reference](https://git-scm.com/docs)
 
 **Connecting to GitHub using Terminal**  
-[Site Address](https://www.someaddress.com/full/url/)
+[GitHub Docs — Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository)
 
 **Using .gitignore and Why it's Important**  
-[Site Address](https://www.someaddress.com/full/url/)
+[Git Documentation — Ignoring files with .gitignore](https://git-scm.com/docs/gitignore)
