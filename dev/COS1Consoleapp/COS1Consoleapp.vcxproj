@@ -140,6 +140,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="COS1Consoleapp.cpp" />
+    <ClCompile Include="GroceryItem.cpp" />
     <ClCompile Include="Inventory.cpp" />
     <ClCompile Include="InventoryApp.cpp" />
   </ItemGroup>

@@ -5,6 +5,7 @@
 
 void InventoryApp::run()
 {
+
     std::string choice;
 
     while (true)
@@ -27,12 +28,12 @@ void InventoryApp::run()
             continue;
         }
 
-        GroceryItem item;
+        std::string name;
         std::cout << "Enter a grocery item: ";
-        if (!std::getline(std::cin, item.name))
+        if (!std::getline(std::cin, name))
             return;
 
-        if (item.name.find_first_not_of(" \t") == std::string::npos)
+        if (name.find_first_not_of(" \t") == std::string::npos)
         {
             std::cout << "Please enter an item name.\n";
             continue;
@@ -44,14 +45,16 @@ void InventoryApp::run()
             return;
 
         std::istringstream input(quantityText);
+        int quantity = 0;
         char extra;
-        if (!(input >> item.quantity) || item.quantity < 1 || (input >> extra))
+        if (!(input >> quantity) || quantity < 1 || (input >> extra))
         {
             std::cout << "Please enter a positive whole number.\n";
             continue;
         }
 
+        GroceryItem item(name, quantity);
         inventory.addItem(item);
-        std::cout << "Added " << item.name << ".\n";
+        std::cout << "Added " << item.getName() << ".\n";
     }
 }

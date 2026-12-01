@@ -16,6 +16,6 @@ void Inventory::displayItems() const
 
     for (const GroceryItem& item : items)
     {
-        std::cout << item.name << " | Quantity: " << item.quantity << '\n';
+        std::cout << item.getName() << " | Quantity: " << item.getQuantity() << '\n';
     }
 }
