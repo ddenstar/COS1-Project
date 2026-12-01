@@ -10,7 +10,7 @@ void InventoryApp::run()
 
     while (true)
     {
-        std::cout << "\n1. Add grocery\n2. View inventory\n3. Exit\n";
+        std::cout << "\n1. Add grocery\n2. View inventory\n3. Exit\n4. Update quantity\n";
         std::cout << "Choose an option: ";
 
         if (!std::getline(std::cin, choice) || choice == "3")
@@ -22,9 +22,9 @@ void InventoryApp::run()
             continue;
         }
 
-        if (choice != "1")
+        if (choice != "1" && choice != "4")
         {
-            std::cout << "Please choose 1, 2, or 3.\n";
+            std::cout << "Please choose 1, 2, 3, or 4.\n";
             continue;
         }
 
@@ -47,9 +47,26 @@ void InventoryApp::run()
         std::istringstream input(quantityText);
         int quantity = 0;
         char extra;
-        if (!(input >> quantity) || quantity < 1 || (input >> extra))
+        int minimumQuantity = (choice == "4") ? 0 : 1;
+
+        if (!(input >> quantity) || quantity < minimumQuantity || (input >> extra))
         {
-            std::cout << "Please enter a positive whole number.\n";
+            std::cout << "Please enter a whole number of "
+                << minimumQuantity << " or more.\n";
+            continue;
+        }
+
+        if (choice == "4")
+        {
+            if (inventory.updateQuantity(name, quantity))
+            {
+                std::cout << "Updated " << name << " to " << quantity << ".\n";
+            }
+            else
+            {
+                std::cout << "No grocery named " << name << " was found.\n";
+            }
+
             continue;
         }
 

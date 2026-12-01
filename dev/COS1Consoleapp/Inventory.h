@@ -6,6 +6,7 @@ class Inventory
 {
 public:
     void addItem(const GroceryItem& item);
+    bool updateQuantity(const std::string& name, int newQuantity);
     void displayItems() const;
 
 private:
