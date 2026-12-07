@@ -16,6 +16,19 @@ void Inventory::displayItems() const
 
     for (const GroceryItem& item : items)
     {
-        std::cout << item.name << " | Quantity: " << item.quantity << '\n';
+        std::cout << item.getName() << " | Quantity: " << item.getQuantity() << '\n';
     }
+
+}
+bool Inventory::updateQuantity(const std::string& name, int newQuantity)
+{
+    for (GroceryItem& item : items)
+    {
+        if (item.getName() == name)
+        {
+            return item.setQuantity(newQuantity);
+        }
+    }
+
+    return false;
 }

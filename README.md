@@ -46,8 +46,18 @@ i tested the tracker with 3 units of brown rice and 6 eggs. Both appeared in the
 i want to save groceries in a sql database so I can close the app, reopen it, and still see my inventory. my first test will be to save one item, restart the app, and check its name and quantity
 
 ### Week 2
+Overview
+This week I added an Update quantity option to my C++ grocery tracker. If I have six eggs and expend two, I can then change the number to four and see the update when I check my inventory.
 
-My next stand up will go here...
+Challenges
+When I run out of a grocery I wanted the tracker to accept zero and reject negative quantities. I tried this by changing 6 eggs to 4 and putting in -1. The count was still 4. I entered 0 and eggs were still on the list with 0 remaining.
+
+Accomplishments
+I learned to give each class a clear job. Inventory searches for the grocery by name. GroceryItem decides whether it wants to take the new quantity or not. The quantity is private, so all updates must go through setQuantity().
+
+Next Steps
+I will review the Day 3 try/catch example and work on Issue #7 before Week 3. I’ll try potato as a menu choice and 6x as a quantity, then enter a valid choice to see that I can continue to use the tracker.
+
 
 ### Week 3
 

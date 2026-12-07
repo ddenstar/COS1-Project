@@ -1,0 +1,167 @@
+# Milestone 2 Planning — Dennis Osagiede
+
+## 📌 Project Overview
+
+**Project Name:**  
+Grocery Inventory Tracker
+
+**What does your program currently do? (1–3 sentences)**   
+My C++ console app tracks the groceries I have during one session. I can add an item, list the inventory, and change the quantity when I use something.
+
+---
+
+## 🔍 Current Progress Check
+
+**What is working right now?**   
+I added 6 eggs and updated the count to 4. Viewing the inventory showed one entry for eggs. Entering −1 left the count at 4, and entering 0 kept eggs listed with zero remaining.
+
+**What is NOT working or incomplete?**   
+Issue #7 is still open. Menu selection and quantity input have separate checks, and I still need to implement and test the reusable try/catch approach from Day 3. Saving between runs is planned for Week 4.
+
+**What feels confusing or messy in your code?**   
+Inside InventoryApp::run(), adding and updating share the same quantity prompt, but they have different minimums. When I read the code, I have to follow the menu choice to see why zero works in one case. I plan to make the minimum an explicit argument to the input function.
+
+---
+
+## 🚀 Feature Planning
+
+List the features you plan to add or improve this week.
+
+### Feature 1
+
+**Name:**   
+Update an existing quantity (implemented, issue #6)
+
+**What does this feature do?**   
+Option 4 takes a grocery name and a new total. Inventory finds the first exact name match and asks that GroceryItem to change its quantity. If the name is missing, the menu tells the user.
+
+**Why is this feature important?**   
+If I use two of my six eggs, I can enter 4 and keep one accurate entry. I can also enter 0 to keep track of something I ran out of.
+
+---
+
+### Feature 2
+
+**Name:**   
+Reusable whole-number input (planned, issue #7)
+
+**What does this feature do?**   
+I will read the full line and use the Day 3 try/catch technique to check that it contains one whole number within the allowed range. Menu choices allow 1 through 4, adding starts at 1, and updating starts at 0.
+
+**Why is this feature important?**   
+A typo such as 6x should never change the stock count. Using one function will let me fix input handling in one place and still apply the right limits for each prompt.
+
+---
+
+### Feature 3 (optional)
+
+**Name:**   
+Clearer update prompt (planned)
+
+**What does this feature do?**   
+When updating an item, I will ask for the new total quantity and mention that 0 means out of stock. After a valid entry, the app will confirm the item name and new total.
+
+**Why is this feature important?**   
+If I have six eggs and use two, the prompt should make it clear that I enter 4. Entering 2 would record the wrong total.
+
+---
+
+## 🧩 System Design Updates
+
+**Will you need to create any new classes? If so, which ones?**   
+The three existing classes cover this phase. A small input function in InventoryApp can serve both the menu and the quantity prompts.
+
+**Will you modify any existing classes? How?**   
+GroceryItem now owns its private name and quantity and checks changes in setQuantity(). Inventory searches its items in updateQuantity(). My next change is in InventoryApp, which will collect valid input before calling Inventory.
+
+**What data structures will you use (vectors, 2D vectors, etc.)?**   
+I use std::vector<GroceryItem> because the number of groceries changes during a session. The update loop uses GroceryItem& so a successful change affects the item stored in the vector.
+
+---
+
+## 🔄 Program Flow
+
+**Describe how a user interacts with your program:**
+
+1. Program starts — main() creates InventoryApp and calls run() to display the menu.
+    
+2. User chooses — Choose 1 to add, 2 to view, 3 to exit, or 4 to update.
+    
+3. Program responds — For option 4, enter eggs and the new total. The app validates the number, looks up eggs, and reports the result.
+    
+4. Loop/next step — The menu returns after an action. Choose 2 to check the quantity or 3 to exit.
+    
+
+---
+
+## 🎯 Usability Improvements
+
+How will you make your program easier to use this week?
+
+- Clearer prompts:   
+    Show the updated grocery name and the new total after a change. Clarify the update prompt with “Enter the new total quantity (0 or more).”
+    
+- Better error handling:   
+    Explain the accepted range when input is invalid. Test a bad entry followed by a valid one and verify that the program recovers without changing inventory on the failed attempt.
+    
+- Improved menu/navigation:   
+    Keep the four numbered choices visible after each action. Preserve option 3 for Exit and option 4 for Update quantity so returning users can keep using the same choices.
+    
+
+---
+
+## ⚠️ Potential Challenges
+
+**What do you think will be the hardest part this week?**   
+Handling mixed input like 6x is trickier than rejecting a word. A conversion can read the 6 successfully even though the full entry is invalid.
+
+**What is your plan if you get stuck?**   
+I will review the Day 3 example and set a breakpoint before the inventory update. I will enter 6x and then 4 and trace which input reaches setQuantity(). If I am still stuck, I can show Kari the input, expected output, and actual output.
+
+---
+
+## 📈 Level Up Goal
+
+**What skill are you focusing on improving this week?**   
+Using try/catch for numeric input and explaining how the program recovers from an error.
+
+**What will you do to improve it?**   
+(e.g., tutorial, practice, debugging, office hours)   
+I will test potato and 9 at the menu, then enter a valid option. For quantities I will test 6x, −1, 0, and 4, checking the inventory after each attempt. I will also practice explaining why 0 is valid for an update.
+
+---
+
+## 🗓️ Task Breakdown (GitHub Issues Planning)
+
+List the tasks you plan to create as GitHub Issues:
+
+- #5 — Give GroceryItem a constructor and private data.
+    
+- #6 — Update the quantity of an existing grocery.
+    
+- #7 — Validate menu choices and quantities with a reusable input function.
+    
+- Proposed follow-up — Clarify the update prompt and verify that a user can distinguish the new total from the amount used.
+    
+
+---
+
+## 🔥 Final Check
+
+Before you start coding, ask yourself:
+
+- Do I know what I’m building this week? 
+    
+- Do I know where to start? 
+    
+- Did I break my work into small tasks? 
+    
+
+If yes → start coding 🚀   
+If no → refine your plan first 
+
+---
+
+## 😈 Final Thought
+
+> Plan it now… or debug it later.
