@@ -7,13 +7,17 @@
 class Inventory
 {
 public:
-    void addItem(const GroceryItem& item);
+    bool contains(const std::string& name);
+    bool addItem(const GroceryItem& item);
+
     void displayItems() const;
 
-    bool updateQuantity(const std::string& name,
+    bool updateQuantity(
+        const std::string& name,
         int newQuantity);
 
-    bool updateExpirationDate(const std::string& name,
+    bool updateExpirationDate(
+        const std::string& name,
         const std::string& newDate);
 
 private:

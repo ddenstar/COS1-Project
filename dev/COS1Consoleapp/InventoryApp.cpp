@@ -14,10 +14,10 @@ static std::string readExpirationDate()
     const int month = Input::GetNumber(
         "Month (1-12): ", 1, 12);
 
-    // Number of days in each month.
     int days[] = { 31, 28, 31, 30, 31, 30,
                    31, 31, 30, 31, 30, 31 };
 
+    // Check if it's a leap year.
     const bool leapYear =
         year % 400 == 0 ||
         (year % 4 == 0 && year % 100 != 0);
@@ -27,7 +27,6 @@ static std::string readExpirationDate()
         days[1] = 29;
     }
 
-    // Months start at 1, but arrays start at 0.
     const int day = Input::GetNumber(
         "Day: ", 1, days[month - 1]);
 
@@ -56,13 +55,18 @@ std::string InventoryApp::getGroceryName()
         throw std::runtime_error("Input stream closed.");
     }
 
-    if (name.find_first_not_of(" \t") == std::string::npos)
+    const auto first = name.find_first_not_of(" \t");
+
+    if (first == std::string::npos)
     {
         std::cout << "Please enter an item name.\n";
         return "";
     }
 
-    return name;
+    // Remove extra spaces before and after the name.
+    const auto last = name.find_last_not_of(" \t");
+
+    return name.substr(first, last - first + 1);
 }
 
 void InventoryApp::addGrocery()
@@ -74,6 +78,15 @@ void InventoryApp::addGrocery()
         return;
     }
 
+    // Check for duplicates before asking for more information.
+    if (inventory.contains(name))
+    {
+        std::cout << "Already in inventory. "
+            << "Use 4 for quantity or 5 for expiration date.\n";
+
+        return;
+    }
+
     const int quantity = Input::GetNumber(
         "Enter the starting quantity (1 or more): ",
         1, std::numeric_limits<int>::max());
@@ -81,9 +94,11 @@ void InventoryApp::addGrocery()
     const std::string expirationDate = readExpirationDate();
 
     GroceryItem item(name, quantity, expirationDate);
-    inventory.addItem(item);
 
-    std::cout << "Added " << name << ".\n";
+    if (inventory.addItem(item))
+    {
+        std::cout << "Added " << name << ".\n";
+    }
 }
 
 void InventoryApp::updateGrocery()
@@ -95,7 +110,6 @@ void InventoryApp::updateGrocery()
         return;
     }
 
-    // An existing grocery can have zero items left.
     const int quantity = Input::GetNumber(
         "Enter the new total quantity (0 or more): ",
         0, std::numeric_limits<int>::max());
@@ -147,7 +161,6 @@ void InventoryApp::run()
             const int choice = Input::GetNumber(
                 "Choose an option (1-5): ", 1, 5);
 
-            // Run the selected menu option.
             switch (choice)
             {
             case 1:

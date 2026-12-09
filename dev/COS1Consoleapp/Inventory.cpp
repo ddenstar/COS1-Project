@@ -1,9 +1,34 @@
 #include "Inventory.h"
+#include <cctype>
 #include <iostream>
 
-void Inventory::addItem(const GroceryItem& item)
+// Convert names to lowercase when comparing groceries.
+static std::string lowercase(std::string name)
 {
+    for (char& letter : name)
+    {
+        letter = static_cast<char>(
+            std::tolower(static_cast<unsigned char>(letter)));
+    }
+
+    return name;
+}
+
+bool Inventory::contains(const std::string& name)
+{
+    return findItem(name) != nullptr;
+}
+
+bool Inventory::addItem(const GroceryItem& item)
+{
+    // Prevent duplicate groceries.
+    if (contains(item.getName()))
+    {
+        return false;
+    }
+
     items.push_back(item);
+    return true;
 }
 
 void Inventory::displayItems() const
@@ -24,7 +49,7 @@ void Inventory::displayItems() const
             << " | Quantity: " << quantity
             << " | Expires: " << item.getExpirationDate();
 
-        // Check zero first since it also falls below the threshold.
+        // Check if the grocery is running low.
         if (quantity == 0)
         {
             std::cout << " | OUT OF STOCK";
@@ -40,10 +65,11 @@ void Inventory::displayItems() const
 
 GroceryItem* Inventory::findItem(const std::string& name)
 {
-    // Find the original grocery so we can update it.
+    const std::string target = lowercase(name);
+
     for (GroceryItem& item : items)
     {
-        if (item.getName() == name)
+        if (lowercase(item.getName()) == target)
         {
             return &item;
         }
@@ -53,7 +79,8 @@ GroceryItem* Inventory::findItem(const std::string& name)
 }
 
 bool Inventory::updateQuantity(
-    const std::string& name, int newQuantity)
+    const std::string& name,
+    int newQuantity)
 {
     GroceryItem* item = findItem(name);
 
