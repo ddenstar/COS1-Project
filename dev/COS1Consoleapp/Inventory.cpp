@@ -14,21 +14,49 @@ void Inventory::displayItems() const
         return;
     }
 
+    // Display all groceries and their expiration dates.
     for (const GroceryItem& item : items)
     {
-        std::cout << item.getName() << " | Quantity: " << item.getQuantity() << '\n';
+        std::cout << item.getName()
+            << " | Quantity: " << item.getQuantity()
+            << " | Expires: " << item.getExpirationDate()
+            << '\n';
     }
-
 }
-bool Inventory::updateQuantity(const std::string& name, int newQuantity)
+
+GroceryItem* Inventory::findItem(const std::string& name)
 {
+    // Find the original grocery so we can update it.
     for (GroceryItem& item : items)
     {
         if (item.getName() == name)
         {
-            return item.setQuantity(newQuantity);
+            return &item;
         }
     }
 
-    return false;
+    return nullptr;
+}
+
+bool Inventory::updateQuantity(
+    const std::string& name, int newQuantity)
+{
+    GroceryItem* item = findItem(name);
+
+    return item != nullptr && item->setQuantity(newQuantity);
+}
+
+bool Inventory::updateExpirationDate(
+    const std::string& name,
+    const std::string& newDate)
+{
+    GroceryItem* item = findItem(name);
+
+    if (item == nullptr)
+    {
+        return false;
+    }
+
+    item->setExpirationDate(newDate);
+    return true;
 }
