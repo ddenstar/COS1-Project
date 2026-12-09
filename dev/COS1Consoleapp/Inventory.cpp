@@ -14,13 +14,27 @@ void Inventory::displayItems() const
         return;
     }
 
-    // Display all groceries and their expiration dates.
+    constexpr int lowStockThreshold = 3;
+
     for (const GroceryItem& item : items)
     {
+        const int quantity = item.getQuantity();
+
         std::cout << item.getName()
-            << " | Quantity: " << item.getQuantity()
-            << " | Expires: " << item.getExpirationDate()
-            << '\n';
+            << " | Quantity: " << quantity
+            << " | Expires: " << item.getExpirationDate();
+
+        // Check zero first since it also falls below the threshold.
+        if (quantity == 0)
+        {
+            std::cout << " | OUT OF STOCK";
+        }
+        else if (quantity <= lowStockThreshold)
+        {
+            std::cout << " | LOW STOCK";
+        }
+
+        std::cout << '\n';
     }
 }
 
