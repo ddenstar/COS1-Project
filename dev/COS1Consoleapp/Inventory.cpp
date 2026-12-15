@@ -14,9 +14,9 @@ static std::string lowercase(std::string name)
     return name;
 }
 
-bool Inventory::contains(const std::string& name)
+bool Inventory::contains(const std::string& name) const
 {
-    return findItem(name) != nullptr;
+    return findItemIndex(name) != items.size();
 }
 
 bool Inventory::addItem(const GroceryItem& item)
@@ -63,41 +63,48 @@ void Inventory::displayItems() const
     }
 }
 
-GroceryItem* Inventory::findItem(const std::string& name)
+std::size_t Inventory::findItemIndex(
+    const std::string& name) const
 {
     const std::string target = lowercase(name);
 
-    for (GroceryItem& item : items)
+    for (std::size_t i = 0; i < items.size(); ++i)
     {
-        if (lowercase(item.getName()) == target)
+        if (lowercase(items[i].getName()) == target)
         {
-            return &item;
+            return i;
         }
     }
 
-    return nullptr;
+    // Return the size if the grocery isn't found.
+    return items.size();
 }
 
 bool Inventory::updateQuantity(
     const std::string& name,
     int newQuantity)
 {
-    GroceryItem* item = findItem(name);
+    const std::size_t index = findItemIndex(name);
 
-    return item != nullptr && item->setQuantity(newQuantity);
+    if (index == items.size())
+    {
+        return false;
+    }
+
+    return items[index].setQuantity(newQuantity);
 }
 
 bool Inventory::updateExpirationDate(
     const std::string& name,
     const std::string& newDate)
 {
-    GroceryItem* item = findItem(name);
+    const std::size_t index = findItemIndex(name);
 
-    if (item == nullptr)
+    if (index == items.size())
     {
         return false;
     }
 
-    item->setExpirationDate(newDate);
+    items[index].setExpirationDate(newDate);
     return true;
 }
