@@ -61,7 +61,20 @@ I will review the Day 3 try/catch example and work on Issue #7 before Week 3. Iâ
 
 ### Week 3
 
-Stay tuned, this stand up is coming soon...
+**Overview**  
+This week I worked on expiration dates, stock alerts, and duplicate groceries in my C++ Inventory Tracker. I also split my menu into smaller functions so I can follow what happens when I pick an option.
+
+**Improvements**  
+I added option 5 after testing showed I could enter an expiration date when adding eggs but had no way to correct it later. I can now change the date and keep the same quantity. The inventory also shows LOW STOCK at 1â€“3 units and OUT OF STOCK at zero.
+
+**Challenges**  
+I needed `eggs`, `Eggs`, and `EGGS` to point to the same grocery. I fixed this by comparing lowercase versions of the names. The inventory still displays the name the way I originally entered it.
+
+**Accomplishments**  
+I learned how `findItem()` returns a pointer to the grocery stored in the vector. I tested this by entering `EGGS` to update the original `eggs` entry from 2 to 4. I still had one entry, the LOW STOCK warning cleared, and the expiration date stayed the same.
+
+**Next Steps**  
+For Week 4, I want to save groceries between runs. My first test will be to add eggs, close the app, reopen it, and check that the name, quantity, and expiration date are still there.
 
 ### Week 4
 
