@@ -27,9 +27,20 @@ changing existing inventory data.
 
 All seven tests passed successfully.
 
-## Usability Improvements Identified
+## Usability Improvements – Issue #15
 
-During testing, I noticed that the application asks
-for a new quantity before checking if the grocery
-exists. I plan to correct this behavior in Issue #15
-to improve the user experience.
+I improved the inventory display by adding a menu title,
+an inventory heading, and separators to make the output
+easier to read.
+
+I also fixed an issue where the program requested a new
+quantity or expiration date before checking whether the
+grocery existed. I created a reusable canUpdate()
+function to handle this validation.
+
+I updated the expiration date prompts to display the
+valid number of days for each month and added a
+goodbye message when exiting the application.
+
+I tested the updated inventory display, missing grocery
+validation, low-stock alerts, and empty inventory message.

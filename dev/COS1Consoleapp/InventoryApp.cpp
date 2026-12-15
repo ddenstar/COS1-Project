@@ -27,17 +27,42 @@ static std::string readExpirationDate()
         days[1] = 29;
     }
 
+    const int lastDay = days[month - 1];
+
     const int day = Input::GetNumber(
-        "Day: ", 1, days[month - 1]);
+        "Day (1-" + std::to_string(lastDay) + "): ",
+        1, lastDay);
 
     return std::to_string(month) + "/" +
         std::to_string(day) + "/" +
         std::to_string(year);
 }
 
+// Check if the grocery exists before updating it.
+static bool canUpdate(
+    const Inventory& inventory,
+    const std::string& name)
+{
+    if (name.empty())
+    {
+        return false;
+    }
+
+    if (!inventory.contains(name))
+    {
+        std::cout << "No grocery named " << name
+            << " was found. Use option 1 to add it.\n";
+
+        return false;
+    }
+
+    return true;
+}
+
 void InventoryApp::displayMenu() const
 {
-    std::cout << "\n1. Add grocery\n"
+    std::cout << "\n=== Grocery Inventory Tracker ===\n"
+        << "1. Add grocery\n"
         << "2. View inventory\n"
         << "3. Exit\n"
         << "4. Update quantity\n"
@@ -48,7 +73,7 @@ std::string InventoryApp::getGroceryName()
 {
     std::string name;
 
-    std::cout << "Enter a grocery item: ";
+    std::cout << "Grocery name (example: brown rice): ";
 
     if (!std::getline(std::cin, name))
     {
@@ -63,7 +88,7 @@ std::string InventoryApp::getGroceryName()
         return "";
     }
 
-    // Remove extra spaces before and after the name.
+    // Remove extra spaces around the grocery name.
     const auto last = name.find_last_not_of(" \t");
 
     return name.substr(first, last - first + 1);
@@ -78,7 +103,6 @@ void InventoryApp::addGrocery()
         return;
     }
 
-    // Check for duplicates before asking for more information.
     if (inventory.contains(name))
     {
         std::cout << "Already in inventory. "
@@ -105,7 +129,7 @@ void InventoryApp::updateGrocery()
 {
     const std::string name = getGroceryName();
 
-    if (name.empty())
+    if (!canUpdate(inventory, name))
     {
         return;
     }
@@ -119,18 +143,13 @@ void InventoryApp::updateGrocery()
         std::cout << "Updated " << name
             << " to " << quantity << ".\n";
     }
-    else
-    {
-        std::cout << "No grocery named "
-            << name << " was found.\n";
-    }
 }
 
 void InventoryApp::updateExpirationDate()
 {
     const std::string name = getGroceryName();
 
-    if (name.empty())
+    if (!canUpdate(inventory, name))
     {
         return;
     }
@@ -142,11 +161,6 @@ void InventoryApp::updateExpirationDate()
         std::cout << "Updated " << name
             << " expiration date to "
             << newDate << ".\n";
-    }
-    else
-    {
-        std::cout << "No grocery named "
-            << name << " was found.\n";
     }
 }
 
@@ -168,10 +182,13 @@ void InventoryApp::run()
                 break;
 
             case 2:
+                std::cout << "\n--- Current inventory ---\n";
                 inventory.displayItems();
+                std::cout << "-------------------------\n";
                 break;
 
             case 3:
+                std::cout << "Goodbye!\n";
                 return;
 
             case 4:
