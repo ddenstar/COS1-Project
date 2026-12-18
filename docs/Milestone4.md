@@ -44,3 +44,25 @@ goodbye message when exiting the application.
 
 I tested the updated inventory display, missing grocery
 validation, low-stock alerts, and empty inventory message.
+
+## SQLite Database Integration – Issue #3
+
+I integrated SQLite into my Inventory Tracker so grocery information is saved between runs. The application automatically loads saved groceries when it starts.
+
+I resolved a compilation issue with the SQLite header and successfully built the application in Visual Studio.
+
+## Final Database Testing
+
+|Test|Result|
+|---|---|
+|Successfully connected to SQLite|Passed|
+|Saved groceries between application restarts|Passed|
+|Updated and saved grocery quantities|Passed|
+|Updated and saved expiration dates|Passed|
+|Displayed low-stock alerts after quantity updates|Passed|
+
+All five database-related tests passed successfully.
+
+## Future Development
+
+I plan to add meal recommendations based on available groceries and the time of day.
