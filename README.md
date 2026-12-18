@@ -78,4 +78,22 @@ For Week 4, I want to save groceries between runs. My first test will be to add 
 
 ### Week 4
 
-My final stand up...
+**Overview**
+
+I developed a C++ Inventory Tracker that helps users manage groceries, track quantities, monitor expiration dates, and receive low-stock alerts.
+
+**Project Wrap-Up**
+
+Since my last update, I’ve integrated SQLite so my inventory automatically saves and loads when I reopen the program. I also tested quantity and expiration date updates.
+
+**Challenges**
+
+One challenge was getting SQLite to work with Visual Studio and making sure inventory changes were saved correctly.
+
+**Biggest Takeaway**
+
+I learned how much easier managing a project becomes when I break it into smaller tasks using GitHub Issues and my project board.
+
+**Future Development**
+
+I plan to add meal recommendations based on available groceries and the time of day.
