@@ -1,19 +1,57 @@
-// COS1Consoleapp.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
 #include "InventoryApp.h"
+#include <iostream>
+#include <stdexcept>
 
 int main()
 {
-    InventoryApp app;
-    app.run();
-    return 0;
-}// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
+    sqlite3* db = nullptr;
 
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
+    // Open or create the inventory database.
+    if (sqlite3_open("Inventory.db", &db) != SQLITE_OK)
+    {
+        std::cerr << "Cannot open database: "
+            << sqlite3_errmsg(db) << '\n';
+
+        sqlite3_close(db);
+        return 1;
+    }
+
+    std::cout << "Database connected successfully!\n";
+
+    // Create the groceries table if needed.
+    const char* sql =
+        "CREATE TABLE IF NOT EXISTS Groceries ("
+        "id INTEGER PRIMARY KEY, "
+        "name TEXT NOT NULL COLLATE NOCASE UNIQUE, "
+        "quantity INTEGER NOT NULL CHECK (quantity >= 0), "
+        "expiration_date TEXT NOT NULL);";
+
+    if (sqlite3_exec(db, sql, nullptr, nullptr, nullptr)
+        != SQLITE_OK)
+    {
+        std::cerr << sqlite3_errmsg(db) << '\n';
+
+        sqlite3_close(db);
+        return 1;
+    }
+
+    std::cout << "Groceries table ready!\n";
+
+    int status = 0;
+
+    try
+    {
+        InventoryApp app;
+        app.run(db);
+    }
+    catch (const std::exception& error)
+    {
+        std::cerr << error.what() << '\n';
+        status = 1;
+    }
+
+    // Close the database when finished.
+    sqlite3_close(db);
+
+    return status;
+}

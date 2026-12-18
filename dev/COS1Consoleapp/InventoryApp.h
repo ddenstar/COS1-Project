@@ -1,12 +1,12 @@
 #pragma once
-
 #include "Inventory.h"
+#include "sqlite3.h"
 #include <string>
 
 class InventoryApp
 {
 public:
-    void run();
+    void run(sqlite3* database);
 
 private:
     Inventory inventory;
@@ -14,7 +14,8 @@ private:
     void displayMenu() const;
     std::string getGroceryName();
 
-    void addGrocery();
-    void updateGrocery();
-    void updateExpirationDate();
+    void loadGroceries(sqlite3* db);
+    void addGrocery(sqlite3* db);
+    void updateGrocery(sqlite3* db);
+    void updateExpirationDate(sqlite3* db);
 };
