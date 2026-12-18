@@ -97,3 +97,5 @@ I learned how much easier managing a project becomes when I break it into smalle
 **Future Development**
 
 I plan to add meal recommendations based on available groceries and the time of day.
+
+
